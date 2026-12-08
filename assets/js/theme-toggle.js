@@ -5,7 +5,9 @@
   if (saved === "light" || saved === "dark") {
     root.setAttribute("data-theme", saved);
   } else {
-    root.setAttribute("data-theme", "dark");
+    // No saved choice: follow the visitor's system setting (light if none is reported)
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", prefersDark ? "dark" : "light");
   }
 
   var updateAllPressed = function () {
