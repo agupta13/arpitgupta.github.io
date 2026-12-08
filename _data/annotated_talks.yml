@@ -1,6 +1,15 @@
 # Annotated talks: slides with an edited transcript, stepped build by build.
 # One entry per talk, newest first. Each talk's page lives at /annotated-talks/<slug>/
 # (a standalone index.html plus its frames/ folder). They are listed at the top of /talks/.
+- title: "Making the “Net” Work for All: From Data to Impact in the Agentic Era"
+  slug: making-the-net-work-for-all-care-2026
+  event: "CARE 2026, Expert Talk"
+  venue: "IIT Roorkee"
+  date: 2026-12-04
+  slides: 36
+  thumbnail: annotated-talks/making-the-net-work-for-all-care-2026/frames/s12_5.jpg
+  summary: "How can researchers create impact that shapes public life? Independent broadband data for policymakers in the US and India, self-driving networks, and what agentic systems mean for research and teaching."
+  pptx: annotated-talks/making-the-net-work-for-all-care-2026/CARE2026_Making_the_Net_Work_for_All_Gupta.pptx
 - title: "NetReplica: Reproducible Network Data Generation"
   slug: netreplica-reproducible-network-data-generation
   event: "Workshop on Network Traffic Classification — Reloaded (NTC-R)"
