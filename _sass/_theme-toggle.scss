@@ -9,8 +9,8 @@ html[data-theme="light"] {
   --text: #3d4952;
   --muted: #5c6b76;
   --border: rgba(61, 73, 82, 0.15);
-  --link: #9a5b2e;
-  --link-hover: #7c4522;
+  --link: #047c91;       /* UCSB Aqua web, 4.9:1 on white */
+  --link-hover: #003660; /* UCSB Navy, 12.4:1 */
   --code-bg: #dce1e5;
   --table-header-bg: #dce1e5;
 }
@@ -23,8 +23,8 @@ html[data-theme="dark"] {
   --text: #e7e7e7;
   --muted: #a1a1aa;
   --border: rgba(255, 255, 255, 0.1);
-  --link: #dd9a63;
-  --link-hover: #eab787;
+  --link: #febc11;       /* UCSB Gold, 11.5:1 on the dark background */
+  --link-hover: #dce1e5; /* UCSB Light gray */
   --code-bg: rgba(255, 255, 255, 0.06);
   --table-header-bg: rgba(255, 255, 255, 0.1);
 }
