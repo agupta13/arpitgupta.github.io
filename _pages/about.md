@@ -146,6 +146,7 @@ It has been an absolute honor and privilege to get the opportunities to organize
 - [Paper Coauthored by Arpit Gupta Awarded Best Paper Honorable Mention at ACM CCS](https://www.cs.ucsb.edu/happenings/news/paper-coauthored-arpit-gupta-awarded-best-paper-honorable-mention-acm-ccs), UCSB Computer Science, 2022.
 
 ### Updates
+- `Dec 2026`: Presented *NetReplica* and *Rethinking Network Foundation Models* at the **NTC-R** workshop, co-located with ACM CoNEXT 2026, in Utrecht: annotated slides for [NetReplica](https://sites.cs.ucsb.edu/~arpitgupta/annotated-talks/netreplica-reproducible-network-data-generation/) and [Rethinking Network Foundation Models](https://sites.cs.ucsb.edu/~arpitgupta/annotated-talks/rethinking-network-foundation-models/), with PowerPoint slides on each page.
 - `Oct 2026`: New DOE/LBNL Laboratory Directed Research & Development (LDRD) grant, *Making Agentic AI Safe for DOE User Facilities* (Co-PI), begins.
 - `Sep 2026`: [Pramana: A Composable, Domain-Specific Backend for Empirical Networking Research](https://sites.cs.ucsb.edu/~arpitgupta/pdfs/pramana_hotnets26.pdf) was accepted at **ACM HotNets 2026**, led by [Jaber Daneshamooz](https://github.com/jaber-the-great).
 - `Sep 2026`: *Facilitating Experiential Learning in Networking Education* was accepted at **SIGCSE TS 2027** (25.8% acceptance), led by [Jaber Daneshamooz](https://github.com/jaber-the-great).

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NetReplica: NTC-R 2026, Annotated</title>
+<meta name="description" content="NetReplica at NTC-R @ CoNEXT 2026: slides with an edited transcript, step by step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Roboto+Condensed:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a slide viewer in the manner of an annotated keynote. Slide on the left, the edited
+   transcript for that slide on the right; each click reveals the next build and its words. */
+:root {
+  --paper: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #15202c;
+  --ink-2: #3a4757;
+  --muted: #5f6b79;
+  --line: #d3d9e1;
+  --navy: #0b2b70;
+  --on-accent: #ffffff;
+  --red: #c4122f;
+  --shadow: 0 1px 0 rgba(21, 32, 44, .06), 0 10px 30px -14px rgba(21, 32, 44, .35);
+  --display: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e141b; --surface: #151d27; --ink: #e6ebf1; --ink-2: #b8c3cf; --muted: #93a0ae;
+    --line: #2b3643; --navy: #93b4ff; --on-accent: #0e141b; --red: #ff6b7d;
+    --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 30px -14px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e141b; --surface: #151d27; --ink: #e6ebf1; --ink-2: #b8c3cf; --muted: #93a0ae;
+  --line: #2b3643; --navy: #93b4ff; --on-accent: #0e141b; --red: #ff6b7d;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 30px -14px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); margin: 0; font: 400 1.05rem/1.6 var(--body); }
+.wrap { padding-inline: 20px; padding-block: 36px 72px; max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; }
+
+header { text-align: center; display: grid; gap: 6px; justify-items: center; }
+h1 { font: 700 clamp(1.8rem, 4.4vw, 2.7rem)/1.1 var(--display); margin: 0; text-wrap: balance; }
+.byline { font: 400 1.05rem/1.4 var(--display); color: var(--ink-2); margin: 0; }
+.meta { font: 500 .74rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+.viewer { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.stage { display: grid; gap: 14px; min-width: 0; }
+.frame { position: relative; aspect-ratio: 16 / 9; width: 100%; max-width: 100%; background: #fff; border-radius: 10px; overflow: hidden;
+  box-shadow: var(--shadow); border: 1px solid var(--line); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.frame img.next { opacity: 0; }
+
+.bar { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.count { font: 500 .8rem/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type=range] { width: 100%; accent-color: var(--navy); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.controls .left { display: flex; gap: 8px; }
+button { font: 700 .95rem/1 var(--display); border-radius: 6px; padding: 10px 14px; cursor: pointer; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); }
+button.primary { background: var(--navy); color: var(--on-accent); border-color: var(--navy); }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.hint { font: 400 .85rem/1.3 var(--display); color: var(--muted); }
+
+.notes { min-width: 0; display: grid; gap: 14px; padding-top: 4px; }
+.notes .slide-title { font: 700 1.35rem/1.2 var(--display); margin: 0; }
+.notes .steps { font: 500 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.seg { margin: 0; transition: opacity .25s ease; }
+.seg.later { opacity: .32; cursor: pointer; }
+.seg.later:hover { opacity: .55; }
+.seg a, .about a { color: var(--navy); text-underline-offset: 3px; }
+
+.toc { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 10px; }
+.toc h2 { font: 500 .74rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.toc button { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 10px; width: 100%; text-align: left; background: none; border: 0;
+  padding: 6px 0; font: 400 1.02rem/1.35 var(--body); color: var(--ink); }
+.toc button .n { font: 700 1rem/1.35 var(--display); color: var(--navy); }
+.toc button .at { font: 500 .74rem/1.9 var(--mono); color: var(--muted); }
+.toc button.on .t { font-weight: 600; }
+.about { font: 400 .92rem/1.55 var(--display); color: var(--muted); display: grid; gap: 6px; }
+
+@media (max-width: 860px) {
+  .viewer { grid-template-columns: minmax(0, 1fr); }
+  .wrap { padding-inline: 16px; padding-block: 24px 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .seg { transition: none; } }
+</style>
+<style>.sitebar{display:flex;gap:8px;align-items:center;font:500 .8rem/1 var(--mono);letter-spacing:.06em;color:var(--muted)}.sitebar a{color:var(--navy);text-decoration:none}.sitebar a:hover{text-decoration:underline}</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav class="sitebar" aria-label="Site"><a href="/~arpitgupta/">Arpit Gupta</a><span aria-hidden="true">/</span><a href="/~arpitgupta/talks/#annotated">Talks</a></nav>
+  <header>
+    <h1>NetReplica: Reproducible Network Data Generation</h1>
+    <p class="byline">Arpit Gupta, UC Santa Barbara</p>
+    <p class="meta">NTC-R @ CoNEXT 2026 · Utrecht · December 7, 2026 · slides + edited transcript</p>
+  </header>
+
+  <div class="viewer">
+    <div class="stage">
+      <div class="frame" id="frame"><img id="img" src="frames/s01_0.jpg" alt="Slide 1"></div>
+      <div class="bar">
+        <span class="count" id="count">slide 1 / 11</span>
+        <input type="range" id="scrub" min="1" max="11" value="1" aria-label="Go to slide">
+      </div>
+      <div class="controls">
+        <div class="left">
+          <button id="start" type="button">« Start</button>
+          <button id="prev" type="button">← Previous</button>
+        </div>
+        <span class="hint">Use arrow keys to step through each build</span>
+        <button id="next" class="primary" type="button">Next →</button>
+      </div>
+    </div>
+    <div class="notes" aria-live="polite">
+      <p class="steps" id="steps"></p>
+      <h2 class="slide-title" id="title"></h2>
+      <div id="segs" style="display:grid;gap:14px"></div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="In this talk">
+    <h2>In this talk</h2>
+    <ol id="toc"></ol>
+  </nav>
+
+  <footer class="about">
+    <p><a href="/~arpitgupta/annotated-talks/netreplica-reproducible-network-data-generation/NTC-R2026_NetReplica_Gupta.pptx">Slides (PowerPoint)</a> · <a href="/~arpitgupta/pdfs/netreplica_ntcr26.pdf">Paper (PDF)</a></p>
+    <p>Talk 1 of 2. Talk 2, <a href="/~arpitgupta/annotated-talks/rethinking-network-foundation-models/">Rethinking Network Foundation Models</a>, applies the closed loop to foundation models.</p>
+    <p>The transcript is the talk script, lightly edited. Each click reveals the next build on the slide and the words that go with it.</p>
+  </footer>
+</div>
+
+<script>
+const SLIDES = [{"title": "NetReplica", "clicks": 0, "segs": ["Thank you. I am really excited about the discussions going on in this room, because a lot of the points brought up today are things I care about a lot, and I hope I have some solutions to those problems. This work is led by my student Jaber Daneshamooz."]}, {"title": "Key Requirement for Self-Driving Networks", "clicks": 0, "segs": ["I don't need to motivate this much, but the north star of my research has been production-ready self-driving networks. For that, we need machine learning models that are generalizable, robust, trustworthy and explainable. Generalizability is something everybody is talking about here. Not a lot of people define it, so just to be more precise: generalizable means the model should perform as expected in whatever target setting it is deployed in."]}, {"title": "Roadblocks to Generalizable Models", "clicks": 0, "segs": ["I've been talking about this for a long time, and there are a bunch of questions that are critical here. This is what a standard machine learning pipeline looks like. You have some data, you do some preprocessing and model selection, then you train it and evaluate it, and you have a model. And research papers report 0.99 and talk about deployment. But the challenge is that when I'm starting, I don't know what the right data is to train a generalizable model. I don't know how I am going to generate this data. And whatever model I come up with, I don't know whether it learned shortcuts. Answering these questions is critical for developing generalizable models, and this talk is about the second one."]}, {"title": "Example: Brute-Force Login Detection", "clicks": 5, "segs": ["Just to make this argument a bit more precise, I can talk about this brute-force login problem. It's very common, and researchers have worked on it for a very long time. If you look around the papers, a lot of them use the CIC-IDS dataset, which a security institute in Canada created.", "The question I have is that the dataset exists and everybody uses it, but I don't know if it is the right data for the problem at hand.", "If I use it and come up with a model, people talk about an F1 score of 0.99. But I don't know if this model learned something about this specific problem.", "Our Trustee work, which some of you already talked about, showed that this dataset had a learning shortcut. Most of the decision making was done based on the TTL, and the TTL was different for one class of traffic and the other.", "Now, even if I know this needs to be fixed, I don't know how I am going to generate better data, and how I am going to do that at scale.", "And this is just one problem. The Trustee paper at CCS 2022 talked about a lot more of them. Most of the network security models it looked at had some kind of special case, and in most cases the problem was nailed down to the data."]}, {"title": "Our Approach: Closed-Loop ML Pipeline", "clicks": 3, "segs": ["So the approach that we have been talking about is a closed loop. I don't need to know what the right data is. I just start with some data, and I train a model,", "and then I use tools like Trustee to explain and analyze the results,", "and then a domain expert uses that analysis", "to reason about it: I should be getting new data, I should be refining the data-generation intent. The hope is that if I do this iteratively, I fix different types of underspecification issues and eventually end up with the best model. So this is a good setup in a theoretical world. But I already told you that generating data is hard, and now our proposal is that we are going to generate more data."]}, {"title": "Data Generation is Hard", "clicks": 2, "segs": ["The reason this is hard is not that people have not been generating data. Most of the data generation effort in the past has been very fragmented. Most researchers focus on one problem at a time, targeted at a particular setup or environment, and none of it transcends beyond that specific problem.", "So what our team has been working on for some time is a thin waist for data generation: something that can generate data for different types of learning problems, and that runs over different types of network environments and infrastructure, a campus network, a cloud provider, and so on. netUnicorn is where we laid out this vision, in a CCS paper. We used it on the problem I motivated before, and we showed that the loop can be closed: three rounds of new data took the classifier's F1 in the cloud from about 0.6 to 0.95.", "The challenge is that this works for a specific type of problem, but in the real world, a lot of problems require control over the network conditions. netUnicorn gives you network conditions by selecting which environment you deploy on, but you don't really have full control over them."]}, {"title": "Why Controlling Network Conditions Matter?", "clicks": 2, "segs": ["So why does controlling network conditions matter? Remember, the loop runs on data-generation intents, so we wanted to know what intents researchers actually have. We went to the papers. From 66 papers at SIGCOMM, IMC and NSDI, we extracted the intents behind 387 different experiments. And we found that out of 387, 255 generate their own traffic, which means the network conditions matter for them. But if you look at what the papers write down, most of them don't say what the queue size was or what the cross-traffic was, so another team cannot really reproduce that experiment.", "What we learned is that there are four requirements if we want to provide this control. Controllability gives you very precise control over the capacity, the queue type and size, and the cross-traffic. Composability means I am able to combine them and build any specific measurement. Fidelity means that whatever I am generating is realistic and represents what I would see in the real world. And replicability means I should be able to run this again and see consistent behavior, so my system artifacts do not bias the data.", "The system that we have proposed, NetReplica, is designed to meet all four of those requirements."]}, {"title": "NetReplica: Fine-Grained Bottleneck Link Specification", "clicks": 3, "segs": ["Essentially, rather than talking about the whole network, NetReplica focuses its attention on the bottleneck, because the bottleneck link is what controls the behavior of the end-to-end path. So if I want control over the network conditions, it is more advantageous to control the bottleneck. NetReplica disaggregates the specification of what is static and what is dynamic in the bottleneck. The static part is the capacity and the queue.", "The dynamic part comes with the specification of the cross-traffic, and this is not commonly done. Whenever we think about emulation for network data generation, we specify the link capacity and some latency. But in most cases, applications compete with some type of cross-traffic. The key idea is that most of us have access to packet traces. NetReplica has a pipeline that takes those traces, removes the context they were captured in, and extracts cross-traffic profiles that let you control how bursty and how heavy the traffic is. And then you can pick and choose and use them in your experiments, with the actual application running against the real queue.", "And just to give you a sense of scale, from fifteen minutes of one campus trace, we get 8.2 million of these profiles.", "So what it enables is a much more flexible specification of a bottleneck, and the system engineering makes sure it is all repeatable: when I specify the same network conditions, I see the same behavior. And since you specified everything, every run already comes with its labels."]}, {"title": "Evaluation: Regenerating CCAnalyzer's Data", "clicks": 2, "segs": ["Talking about the evaluation, we focused on CCAnalyzer, a research paper that classifies congestion control. It is not really using machine learning; it uses signature-based detection. The reason we focused on it is that the whole paper is about different types of network conditions. We wrote its network conditions as a NetReplica specification and ran them on a setup independent of its testbed.", "This is not in the paper; we did it after. Out of the 675 traces, across 15 algorithms, CCAnalyzer's own matching put 666 with the right algorithm.", "And this is an example of the results we were able to reproduce. Our regenerated figure shows the same trend as the original, so NetReplica provides the right set of controls to reproduce the network conditions in a paper."]}, {"title": "Pramana: Shoring Up the Thin Waist", "clicks": 0, "segs": ["I would use this as an opportunity to talk about the big-picture system that uses NetReplica. The system is called Pramana. The main idea is that we now have control. NetReplica fills the gap from a network-condition perspective. Another system, NetGent, which Eugene developed, gives us flexible control over application workflows, and netUnicorn lets us deploy them on different types of infrastructure. These three capabilities combined let you specify a data-generation intent at a very high level, in natural language, and Pramana converts it into specifications for these subsystems and generates the data for you. That is something we can heavily use for the benchmarking effort you have been talking about. And the application workflows are not just the popular ones like YouTube. Right now we support fifty different workflows, and we can expand that."]}, {"title": "Summary", "clicks": 0, "segs": ["Overall, what NetReplica enables is fine-grained control over the bottleneck, by disaggregating its static and dynamic attributes. And once you have that, you are able to generate traffic that is a little more realistic, and repeatable. Combined with the other pieces, it gives us the ability to generate datasets across different network conditions for the same application, and that relates to the discussion we have been having about generalizability. We train a model on a specific network condition, but we don't really have good means of assessing its generalizability across different conditions. With NetReplica, we can change the network conditions and evaluate it in a new environment. And from a classifier's perspective, it also gives you labeled data."]}];
+const SECTIONS = [
+  { n: 1, t: "Self-driving networks need generalizable models", s: 1 },
+  { n: 2, t: "Roadblocks and the closed loop", s: 3 },
+  { n: 3, t: "The data-generation thin waist", s: 6 },
+  { n: 4, t: "NetReplica: controlling network conditions", s: 7 },
+  { n: 5, t: "Regenerating a classifier's data", s: 9 },
+];
+const N = SLIDES.length;
+const $ = id => document.getElementById(id);
+const src = (i, j) => `frames/s${String(i + 1).padStart(2, '0')}_${j}.jpg`;
+let cur = 0, step = 0;
+
+function preload(i) {
+  if (i < 0 || i >= N) return;
+  for (let j = 0; j <= SLIDES[i].clicks; j++) { const im = new Image(); im.src = src(i, j); }
+}
+function render(push) {
+  const s = SLIDES[cur];
+  $('img').src = src(cur, step);
+  $('img').alt = `Slide ${cur + 1}: ${s.title}` + (s.clicks ? ` (build ${step} of ${s.clicks})` : '');
+  $('count').textContent = `slide ${cur + 1} / ${N}`;
+  $('scrub').value = cur + 1;
+  $('title').textContent = s.title;
+  $('steps').textContent = s.clicks ? `build ${step} of ${s.clicks}` : '';
+  const box = $('segs'); box.innerHTML = '';
+  s.segs.forEach((h, k) => {
+    if (!h.trim()) return;
+    const p = document.createElement('p');
+    p.className = 'seg' + (k > step ? ' later' : '');
+    p.innerHTML = h;
+    if (k > step) { p.title = 'Show this build'; p.addEventListener('click', () => { step = k; render(); }); }
+    box.appendChild(p);
+  });
+  $('prev').disabled = cur === 0 && step === 0;
+  $('start').disabled = cur === 0 && step === 0;
+  $('next').disabled = cur === N - 1 && step === s.clicks;
+  document.querySelectorAll('#toc button').forEach(b => {
+    const a = +b.dataset.s, nxt = SECTIONS.find(x => x.s > a);
+    b.classList.toggle('on', cur + 1 >= a && (!nxt || cur + 1 < nxt.s));
+  });
+  if (push !== false) { try { history.replaceState(null, '', '#s' + (cur + 1)); } catch (e) {} }
+  preload(cur + 1);
+}
+function go(i, full) { cur = Math.max(0, Math.min(N - 1, i)); step = full ? SLIDES[cur].clicks : 0; render(); }
+function next() {
+  if (step < SLIDES[cur].clicks) { step++; render(); }
+  else if (cur < N - 1) go(cur + 1, false);
+}
+function prev() {
+  if (step > 0) { step--; render(); }
+  else if (cur > 0) go(cur - 1, true);
+}
+
+SECTIONS.forEach(x => {
+  const li = document.createElement('li'); const b = document.createElement('button');
+  b.type = 'button'; b.dataset.s = x.s;
+  b.innerHTML = `<span class="n">${x.n}</span><span class="t">${x.t}</span><span class="at">slide ${x.s}</span>`;
+  b.addEventListener('click', () => { go(x.s - 1, false); $('frame').scrollIntoView({ block: 'nearest' }); });
+  li.appendChild(b); $('toc').appendChild(li);
+});
+$('next').addEventListener('click', next);
+$('prev').addEventListener('click', prev);
+$('start').addEventListener('click', () => go(0, false));
+$('scrub').addEventListener('input', e => go(+e.target.value - 1, true));
+$('frame').addEventListener('click', next);
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') { e.preventDefault(); go(0, false); }
+  else if (e.key === 'End') { e.preventDefault(); go(N - 1, true); }
+});
+const m = /^#s(\d+)$/.exec(location.hash || '');
+if (m) go(+m[1] - 1, true); else render(false);
+</script>
+
+</body>
+</html>

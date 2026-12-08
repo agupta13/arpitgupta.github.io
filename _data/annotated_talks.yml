@@ -1,6 +1,26 @@
 # Annotated talks: slides with an edited transcript, stepped build by build.
 # One entry per talk, newest first. Each talk's page lives at /annotated-talks/<slug>/
 # (a standalone index.html plus its frames/ folder). They are listed at the top of /talks/.
+- title: "NetReplica: Reproducible Network Data Generation"
+  slug: netreplica-reproducible-network-data-generation
+  event: "Workshop on Network Traffic Classification — Reloaded (NTC-R)"
+  venue: "ACM CoNEXT 2026, Utrecht"
+  date: 2026-12-07
+  slides: 11
+  thumbnail: annotated-talks/netreplica-reproducible-network-data-generation/frames/s06_2.jpg
+  summary: "How do we generate network data under conditions we can write down and reproduce? The closed loop, a thin waist for data generation, and NetReplica's control of the bottleneck link."
+  pptx: annotated-talks/netreplica-reproducible-network-data-generation/NTC-R2026_NetReplica_Gupta.pptx
+  paper: pdfs/netreplica_ntcr26.pdf
+- title: "Rethinking Network Foundation Models: From Bigger Models to Better Data"
+  slug: rethinking-network-foundation-models
+  event: "Workshop on Network Traffic Classification — Reloaded (NTC-R)"
+  venue: "ACM CoNEXT 2026, Utrecht"
+  date: 2026-12-07
+  slides: 9
+  thumbnail: annotated-talks/rethinking-network-foundation-models/frames/s07_2.jpg
+  summary: "Do network foundation models need more parameters and more data, or better data? Hidden context, minimal sufficient representations, and loops that distill both the data and the model."
+  pptx: annotated-talks/rethinking-network-foundation-models/NTC-R2026_Rethinking_NFMs_Gupta.pptx
+  paper: pdfs/rethinking_ntcr26.pdf
 - title: "Making the “Net” Work in the Agentic Era"
   slug: making-the-net-work-in-the-agentic-era
   event: "AI in Action: Conversations with UCSB Researchers"

@@ -16,6 +16,7 @@
   venue: "Workshop on Network Traffic Classification — Reloaded (NTC-R), co-located with ACM CoNEXT"
   year: "2026"
   category: workshop
+  extra: "[Annotated slides](https://sites.cs.ucsb.edu/~arpitgupta/annotated-talks/netreplica-reproducible-network-data-generation/)\n[Slides (PowerPoint)](https://sites.cs.ucsb.edu/~arpitgupta/annotated-talks/netreplica-reproducible-network-data-generation/NTC-R2026_NetReplica_Gupta.pptx)"
 
 - id: ntcr-rethinking-nfm
   title: "Rethinking Network Foundation Models: From Bigger Models to Better Data"
@@ -24,6 +25,7 @@
   venue: "Workshop on Network Traffic Classification — Reloaded (NTC-R), co-located with ACM CoNEXT"
   year: "2026"
   category: workshop
+  extra: "[Annotated slides](https://sites.cs.ucsb.edu/~arpitgupta/annotated-talks/rethinking-network-foundation-models/)\n[Slides (PowerPoint)](https://sites.cs.ucsb.edu/~arpitgupta/annotated-talks/rethinking-network-foundation-models/NTC-R2026_Rethinking_NFMs_Gupta.pptx)"
 
 - id: tprc26-affordability-convex
   title: "From Measurement to Policy Design: A Convex Optimization Framework for Broadband Affordability Using Address-Level Data Collected with the Broadband-Plan Querying Tool (BQT+)"

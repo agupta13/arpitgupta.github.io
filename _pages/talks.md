@@ -23,6 +23,7 @@ author_profile: true
       <p style="margin: 0.25em 0 0; font-size: 0.9em; color: var(--muted);">{{ t.event }}, {{ t.venue }} · {{ t.date | date: "%B %-d, %Y" }} · {{ t.slides }} slides</p>
       <p style="margin: 0.4em 0 0; font-size: 0.95em;">{{ t.summary }}</p>
       {% if t.blog %}<p style="margin: 0.4em 0 0; font-size: 0.9em;"><a href="{{ base_path }}/{{ t.blog }}">Read the blog post</a></p>{% endif %}
+      {% if t.pptx or t.paper %}<p style="margin: 0.4em 0 0; font-size: 0.9em;">{% if t.pptx %}<a href="{{ base_path }}/{{ t.pptx }}">Slides (PowerPoint)</a>{% endif %}{% if t.pptx and t.paper %} · {% endif %}{% if t.paper %}<a href="{{ base_path }}/{{ t.paper }}">Paper (PDF)</a>{% endif %}</p>{% endif %}
     </div>
   </li>
 {% endfor %}
