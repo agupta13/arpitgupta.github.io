@@ -206,3 +206,16 @@ html[data-theme="light"] .theme-toggle:hover {
 
 /* UCSB footer links (Accessibility, Terms of use), as on campus sites */
 .page__footer-links { font-family: $global-font-family; font-size: $type-size-6; margin-bottom: 0.4em; }
+
+/* UCSB navy footer with white text (brand rule for campus web theme footers), both themes */
+.page__footer {
+  background-color: #003660 !important;
+  border-top: 0 !important;
+  color: #ffffff !important;
+}
+.page__footer a,
+.page__footer .page__footer-copyright,
+.page__footer .fas, .page__footer .fab, .page__footer .far {
+  color: #ffffff !important;
+}
+.page__footer a { text-decoration: underline; text-underline-offset: 3px; }
