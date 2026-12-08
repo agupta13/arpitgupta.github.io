@@ -203,3 +203,6 @@ html[data-theme="light"] .theme-toggle:hover {
 .theme-toggle--landing {
   flex-shrink: 0;
 }
+
+/* UCSB footer links (Accessibility, Terms of use), as on campus sites */
+.page__footer-links { font-family: $global-font-family; font-size: $type-size-6; margin-bottom: 0.4em; }
