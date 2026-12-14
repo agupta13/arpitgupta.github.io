@@ -1,6 +1,15 @@
 # Annotated talks: slides with an edited transcript, stepped build by build.
 # One entry per talk, newest first. Each talk's page lives at /annotated-talks/<slug>/
 # (a standalone index.html plus its frames/ folder). They are listed at the top of /talks/.
+- title: "Data Infrastructure for an Affordable Internet in the Agentic Era"
+  slug: data-infrastructure-affordable-internet-tu-delft-2026
+  event: "Invited talk"
+  venue: "TU Delft"
+  date: 2026-12-08
+  slides: 37
+  thumbnail: annotated-talks/data-infrastructure-affordable-internet-tu-delft-2026/frames/s04_4.jpg
+  summary: "What connects broadband policy and self-driving networks? Both lack the right data. BQT and the Connect America Fund audit, the open challenge of measuring what users experience, and Pramana as data infrastructure for network AI."
+  pptx: annotated-talks/data-infrastructure-affordable-internet-tu-delft-2026/TUDelft2026_Data_Infrastructure_Gupta.pptx
 - title: "Making the “Net” Work for All: From Data to Impact in the Agentic Era"
   slug: making-the-net-work-for-all-care-2026
   event: "CARE 2026, Expert Talk"
