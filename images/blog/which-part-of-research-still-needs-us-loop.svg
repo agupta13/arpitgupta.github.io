@@ -1,0 +1,36 @@
+<svg role="img" aria-label="Choose the problem (human), generate and pick (AI) with an automatic checker, judge the result (human)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" font-family="Roboto Condensed, Arial Narrow, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#15202c">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a4757"/>
+    </marker>
+  </defs>
+  <!-- human: formulate -->
+  <rect x="8" y="80" width="204" height="84" rx="6" fill="#eceff3" stroke="#d3d9e1" stroke-width="1.5"/>
+  <text x="110" y="110" text-anchor="middle" font-weight="bold">Choose the problem</text>
+  <text x="110" y="132" text-anchor="middle">and what counts as success</text>
+  <text x="110" y="152" text-anchor="middle" font-style="italic">human</text>
+  <!-- AI: generate and select -->
+  <rect x="285" y="86" width="190" height="72" rx="6" fill="#ffffff" stroke="#d3d9e1" stroke-width="1.5"/>
+  <text x="380" y="116" text-anchor="middle" font-weight="bold">Generate and pick</text>
+  <text x="380" y="140" text-anchor="middle" font-style="italic">AI</text>
+  <!-- verifier -->
+  <rect x="255" y="206" width="250" height="60" rx="6" fill="#ffffff" stroke="#5f6b79" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="380" y="231" text-anchor="middle" font-weight="bold">Automatic checker</text>
+  <text x="380" y="252" text-anchor="middle" font-size="12">simulator or scoring program</text>
+  <!-- human: accept -->
+  <rect x="548" y="80" width="204" height="84" rx="6" fill="#eceff3" stroke="#d3d9e1" stroke-width="1.5"/>
+  <text x="650" y="110" text-anchor="middle" font-weight="bold">Judge the result</text>
+  <text x="650" y="132" text-anchor="middle">decide what to accept</text>
+  <text x="650" y="152" text-anchor="middle" font-style="italic">human</text>
+  <!-- flow arrows -->
+  <line x1="212" y1="122" x2="283" y2="122" stroke="#3a4757" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="475" y1="122" x2="546" y2="122" stroke="#3a4757" stroke-width="1.4" marker-end="url(#a)"/>
+  <!-- candidates down / scores up -->
+  <line x1="355" y1="158" x2="355" y2="204" stroke="#3a4757" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="405" y1="204" x2="405" y2="160" stroke="#3a4757" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="349" y="186" text-anchor="end" font-size="12">candidates</text>
+  <text x="411" y="186" font-size="12">scores</text>
+  <!-- next problem feedback -->
+  <path d="M650,80 L650,22 L110,22 L110,78" fill="none" stroke="#3a4757" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#a)"/>
+  <text x="380" y="16" text-anchor="middle" font-size="12">next problem</text>
+</svg>

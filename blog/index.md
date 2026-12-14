@@ -10,6 +10,11 @@ author_profile: true
 {% include base_path %}
 <ul class="blog-index-list" style="list-style: none; padding-left: 0;">
   <li style="margin-bottom: 1.25em;">
+    <a href="{{ base_path }}/blogs/which-part-of-research-still-needs-us.html"><strong>Which Part of Research Still Needs Us?</strong></a>
+    <p style="margin: 0.25em 0 0; font-size: 0.95em; color: var(--muted);">From a panel on AI in academia at CARE 2026, IIT Roorkee: AI agents have taken over many mechanisms of research, but choosing the problem and judging the result remain human, and that is where teaching and mentoring have to focus.</p>
+    <p style="margin: 0.15em 0 0; font-size: 0.85em; color: var(--muted);">December 14, 2026</p>
+  </li>
+  <li style="margin-bottom: 1.25em;">
     <a href="{{ base_path }}/blogs/measure-before-you-spend.html"><strong>Measure Before You Spend: What India&#x27;s Broadband Regulators Can Learn From the US Experience</strong></a>
     <p style="margin: 0.25em 0 0; font-size: 0.95em; color: var(--muted);">TRAI&#x27;s new speed-test map puts half of India&#x27;s home-broadband tests in one Delhi patch. What India can learn from twenty years of US broadband data, with eight requests to TRAI and six to the DoT.</p>
     <p style="margin: 0.15em 0 0; font-size: 0.85em; color: var(--muted);">December 14, 2026</p>
