@@ -28,7 +28,8 @@
   extra: "[Annotated slides](https://sites.cs.ucsb.edu/~arpitgupta/annotated-talks/rethinking-network-foundation-models/)\n[Slides (PowerPoint)](https://sites.cs.ucsb.edu/~arpitgupta/annotated-talks/rethinking-network-foundation-models/NTC-R2026_Rethinking_NFMs_Gupta.pptx)"
 
 - id: tprc26-affordability-convex
-  title: "From Measurement to Policy Design: A Convex Optimization Framework for Broadband Affordability Using Address-Level Data Collected with the Broadband-Plan Querying Tool (BQT+)"
+  title: "From Measurement to Policy Design: A Convex Optimization Framework for Broadband Affordability"
+  url: "https://sites.cs.ucsb.edu/~arpitgupta/pdfs/tprc26-affordability-convex.pdf"
   badge: policy
   authors: "L. Koduru, K. Allmann, T. Narechania, E. Belding, A. Gupta"
   venue: "Research Conference on Communications, Information and Internet Policy (TPRC)"
